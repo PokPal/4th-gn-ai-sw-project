@@ -8,13 +8,25 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from vibecut.config import load_config
+from vibecut.config import PROJECT_ROOT, load_config
 from vibecut.media.ffmpeg import probe, run_with_progress
 from vibecut.storage.cache import cache_dir, compute_video_id, write_json
 
 AUDIO_FILE = "audio.wav"
 PROXY_FILE = "proxy.mp4"
 META_FILE = "meta.json"
+
+
+def source_video(meta: dict[str, Any]) -> Path:
+    """meta.json에 기록된 원본 영상 경로. 분석 캐시를 다른 컴퓨터로 옮겨 그 경로에 파일이 없으면
+    프로젝트 data/ 폴더에서 같은 이름의 영상을 찾는다."""
+    recorded = Path(meta["source_path"])
+    if recorded.exists():
+        return recorded
+    moved = PROJECT_ROOT / "data" / recorded.name
+    if moved.exists():
+        return moved
+    raise FileNotFoundError(f"원본 영상을 찾을 수 없습니다: {recorded} (data/{recorded.name}에도 없음)")
 
 
 def _parse_fps(rate: str) -> float:

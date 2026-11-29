@@ -6,7 +6,7 @@ from pathlib import Path
 
 from vibecut.config import load_config
 from vibecut.media.ffmpeg import run_with_progress
-from vibecut.media.ingest import META_FILE
+from vibecut.media.ingest import META_FILE, source_video
 from vibecut.storage.cache import cache_dir, read_json
 
 PREVIEWS_DIR = "previews"
@@ -21,7 +21,7 @@ def make_preview(video_id: str, start: float, end: float) -> Path:
     height = load_config()["media"]["analysis_height"]
     tmp = out.with_suffix(".tmp.mp4")
     run_with_progress(
-        ["-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", meta["source_path"],
+        ["-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", str(source_video(meta)),
          "-vf", f"scale=-2:{height}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
          "-c:a", "aac", "-b:a", "128k", str(tmp)],
         end - start, "미리보기",

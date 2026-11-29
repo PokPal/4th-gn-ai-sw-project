@@ -15,7 +15,7 @@ from typing import Any
 import opentimelineio as otio
 
 from vibecut.config import load_config
-from vibecut.media.ingest import META_FILE
+from vibecut.media.ingest import META_FILE, source_video
 from vibecut.storage.cache import cache_dir, read_json
 from vibecut.stt.run import TRANSCRIPT_FILE
 
@@ -58,7 +58,7 @@ def _timeline_layout(edit: dict[str, Any], fps: float) -> list[tuple[dict[str, A
 
 def write_otio(edit: dict[str, Any], meta: dict[str, Any], path: Path, fps: float, start_s: float) -> None:
     default_color = load_config()["export"]["default_marker_color"]
-    source = Path(meta["source_path"])
+    source = source_video(meta)
     available = otio.opentime.TimeRange(
         otio.opentime.RationalTime(0, fps),
         otio.opentime.RationalTime(_frames(meta["duration"], fps), fps))

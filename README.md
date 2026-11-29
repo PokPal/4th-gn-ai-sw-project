@@ -40,6 +40,14 @@ ANTHROPIC_API_KEY=sk-ant-...
 OPENAI_API_KEY=sk-...
 ```
 
+### 분석 결과를 다른 컴퓨터로 옮기기 (선택)
+
+`data/`, `memory/`, `.env`는 git에 올라가지 않는다. 다른 컴퓨터에서 이미 분석한 영상을 다시 분석하지 않고 쓰려면 아래를 복사한다.
+
+* `data/<영상 파일>` 과 `data/cache/<video_id>/` — 같은 상대 위치에 둔다. 원본 경로가 달라도 `data/`에서 같은 이름의 영상을 찾는다.
+* `memory/preferences.json` — 지금까지 저장된 편집 선호도 (선택)
+* `.env` — API 키 (git에 올리지 말 것)
+
 ## 실행
 
 ### 화면으로 실행 (권장)
